@@ -7,7 +7,6 @@ const navigation = [
   { name: "Home", href: "/#" },
   { name: "About", href: "/#about" },
   { name: "Initiatives", href: "/#initiatives" },
-  { name: "Summit", href: "/#conso-events" },
   { name: "Events", href: "/#events" },
   { name: "Team", href: "/team" },
   { name: "Sponsors", href: "/sponsors" },

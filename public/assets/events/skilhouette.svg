@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <!-- outer ring -->
+  <circle cx="48" cy="48" r="44" stroke="#3B82F6" stroke-width="2" stroke-opacity="0.5"/>
+  <!-- S letterform built from two arcs -->
+  <path d="M34 36c0-5.523 4.477-10 10-10h8c5.523 0 10 4.477 10 10s-4.477 10-10 10H44c-5.523 0-10 4.477-10 10s4.477 10 10 10h8c5.523 0 10-4.477 10-10"
+        stroke="#60A5FA" stroke-width="5" stroke-linecap="round"/>
+  <!-- small skill-sparks -->
+  <circle cx="66" cy="24" r="3" fill="#3B82F6" opacity="0.7"/>
+  <circle cx="74" cy="34" r="2" fill="#2563EB" opacity="0.5"/>
+  <circle cx="58" cy="18" r="2" fill="#60A5FA" opacity="0.6"/>
+</svg>

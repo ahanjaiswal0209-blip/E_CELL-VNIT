@@ -12,7 +12,6 @@
   }
 }
 
-/* ── Legacy marquee class (kept for safety) ── */
 @keyframes speakers-marquee {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
@@ -20,30 +19,71 @@
 .speakers-marquee-track { animation: speakers-marquee 45s linear infinite; }
 .speakers-marquee-track:hover { animation-play-state: paused; }
 
-/* ── New dual-row marquee keyframes ── */
+/* ── Dual-row marquee ── */
 @keyframes marquee-left {
   0%   { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
-
 @keyframes marquee-right {
   0%   { transform: translateX(-50%); }
   100% { transform: translateX(0); }
 }
-
 .animate-marquee-left {
   animation: marquee-left var(--marquee-dur, 40s) linear infinite;
 }
-
 .animate-marquee-right {
   animation: marquee-right var(--marquee-dur, 34s) linear infinite;
 }
 
+/* ── Flip card ── */
+@media (hover: none) {
+  .touch-hint { display: inline !important; }
+  .hover-hint { display: none !important; }
+}
+.flip-scene { perspective: 1000px; }
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 650ms cubic-bezier(0.4, 0.2, 0.2, 1);
+  will-change: transform;
+}
+@media (hover: hover) {
+  .flip-scene:hover .flip-inner,
+  .flip-scene:focus-within .flip-inner {
+    transform: rotateY(180deg);
+  }
+}
+.flip-inner.is-flipped { transform: rotateY(180deg); }
+.flip-front,
+.flip-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.flip-back { transform: rotateY(180deg); }
+
 @media (prefers-reduced-motion: reduce) {
   .speakers-marquee-track,
   .animate-marquee-left,
-  .animate-marquee-right {
-    animation: none;
-    transform: translateX(0);
+  .animate-marquee-right { animation: none; transform: translateX(0); }
+  .flip-inner { transition: none; transform: none !important; }
+  .flip-front, .flip-back {
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+    transition: opacity 300ms ease;
   }
+  .flip-back { transform: none; opacity: 0; pointer-events: none; }
+  @media (hover: hover) {
+    .flip-scene:hover .flip-front,
+    .flip-scene:focus-within .flip-front { opacity: 0; pointer-events: none; }
+    .flip-scene:hover .flip-back,
+    .flip-scene:focus-within .flip-back  { opacity: 1; pointer-events: auto; }
+  }
+  .flip-inner.is-flipped .flip-front { opacity: 0; pointer-events: none; }
+  .flip-inner.is-flipped .flip-back  { opacity: 1; pointer-events: auto; }
 }

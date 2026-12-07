@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <!-- microphone body -->
+  <rect x="30" y="10" width="20" height="30" rx="10" fill="#3B82F6" fill-opacity="0.2" stroke="#3B82F6" stroke-width="1.6"/>
+  <!-- mic grille lines -->
+  <line x1="30" y1="22" x2="50" y2="22" stroke="#60A5FA" stroke-width="1" stroke-opacity="0.5"/>
+  <line x1="30" y1="28" x2="50" y2="28" stroke="#60A5FA" stroke-width="1" stroke-opacity="0.5"/>
+  <line x1="30" y1="34" x2="50" y2="34" stroke="#60A5FA" stroke-width="1" stroke-opacity="0.5"/>
+  <!-- stand arm -->
+  <path d="M24 40 Q24 52 40 52 Q56 52 56 40" stroke="#3B82F6" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  <!-- stand pole -->
+  <line x1="40" y1="52" x2="40" y2="66" stroke="#3B82F6" stroke-width="1.6"/>
+  <!-- base -->
+  <line x1="28" y1="66" x2="52" y2="66" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/>
+  <!-- sound rings -->
+  <path d="M14 24 Q10 32 14 40" stroke="#60A5FA" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="0.5"/>
+  <path d="M66 24 Q70 32 66 40" stroke="#60A5FA" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="0.5"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <!-- gavel head -->
+  <rect x="30" y="10" width="32" height="14" rx="4" transform="rotate(45 30 10)" fill="#3B82F6" fill-opacity="0.4" stroke="#60A5FA" stroke-width="1.6"/>
+  <!-- gavel handle -->
+  <line x1="10" y1="68" x2="40" y2="38" stroke="#3B82F6" stroke-width="4" stroke-linecap="round"/>
+  <!-- sound waves from strike -->
+  <path d="M54 26 Q60 20 54 14" stroke="#60A5FA" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.7"/>
+  <path d="M58 30 Q68 22 58 10" stroke="#60A5FA" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.4"/>
+  <!-- auction podium base -->
+  <rect x="20" y="62" width="40" height="8" rx="3" fill="#2563EB" fill-opacity="0.3" stroke="#3B82F6" stroke-width="1.2"/>
+  <!-- price tag -->
+  <path d="M14 42 L24 42 L30 48 L24 54 L14 54 Z" fill="#3B82F6" fill-opacity="0.3" stroke="#60A5FA" stroke-width="1.2"/>
+  <circle cx="19" cy="48" r="2" fill="#60A5FA" fill-opacity="0.8"/>
+</svg>

@@ -21,9 +21,7 @@ export default function Home() {
         <About />
         <Stats />
         <Initiatives />
-        {/* Consortium '27 entrepreneurship-focused events — new section */}
         <ConsoEvents />
-        {/* Existing E-Cell events (Skilhouette, Flagship, Consortium cards) */}
         <Events />
         <Speakers speakers={speakersData} />
         <Footer />
