@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.Toastify__toast {
+  font-size: 15px;
+}
+
+@layer base {
+  html {
+    @apply md:scroll-smooth font-sans;
+  }
+}
+
+/* ── Legacy marquee class (kept for safety) ── */
+@keyframes speakers-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.speakers-marquee-track { animation: speakers-marquee 45s linear infinite; }
+.speakers-marquee-track:hover { animation-play-state: paused; }
+
+/* ── New dual-row marquee keyframes ── */
+@keyframes marquee-left {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-right {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.animate-marquee-left {
+  animation: marquee-left var(--marquee-dur, 40s) linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right var(--marquee-dur, 34s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .speakers-marquee-track,
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
+    transform: translateX(0);
+  }
+}

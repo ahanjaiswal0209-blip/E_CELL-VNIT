@@ -1,0 +1,187 @@
+.homePage {
+  scroll-behavior: smooth;
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  min-height: 38rem;
+  height: 100svh;
+  align-items: center;
+  overflow: hidden;
+  background: #020617;
+}
+
+.heroImage {
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(2, 6, 23, 0.9) 0%, rgba(2, 6, 23, 0.68) 48%, rgba(2, 6, 23, 0.25) 100%),
+    linear-gradient(0deg, #020617 0%, rgba(2, 6, 23, 0.14) 58%, rgba(2, 6, 23, 0.42) 100%);
+}
+
+.navigation {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  background: linear-gradient(180deg, rgba(2, 6, 23, 0.58), transparent);
+}
+
+.navigation > div a,
+.mobileMenu a,
+.scrollCue,
+.eventCard a {
+  min-height: 2.75rem;
+}
+
+.heroContent a {
+  min-height: 3rem;
+}
+
+.mobileMenu {
+  position: absolute;
+  top: calc(100% - 0.25rem);
+  right: 1rem;
+  left: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  background: rgba(2, 6, 23, 0.96);
+  backdrop-filter: blur(1rem);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  padding-top: 5rem;
+  padding-bottom: 3rem;
+}
+
+.scrollCue {
+  position: absolute;
+  z-index: 2;
+  right: max(2rem, calc((100vw - 80rem) / 2));
+  bottom: 2rem;
+}
+
+.dayGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.eventList {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-top: 1.25rem;
+}
+
+.eventList::before {
+  position: absolute;
+  top: 1.75rem;
+  bottom: 0.5rem;
+  left: 0.3rem;
+  width: 1px;
+  background: rgba(59, 130, 246, 0.45);
+  content: "";
+}
+
+.eventItem {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.75rem minmax(0, 1fr);
+  gap: 0.8rem;
+}
+
+.eventCard {
+  min-width: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  background: rgba(2, 6, 23, 0.5);
+  padding: 1rem;
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.eventCard:hover,
+.eventCard:focus-within {
+  transform: translateY(-2px);
+  border-color: rgba(96, 165, 250, 0.45);
+}
+
+.eventDot {
+  position: relative;
+  z-index: 1;
+  width: 0.65rem;
+  height: 0.65rem;
+  margin-top: 0.3rem;
+  border: 2px solid #60a5fa;
+  border-radius: 9999px;
+  background: #061024;
+}
+
+@media (min-width: 640px) {
+  .navigation {
+    padding: 1.25rem 2rem;
+  }
+
+  .dayGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .navigation {
+    padding: 1.25rem max(3rem, calc((100vw - 80rem) / 2));
+  }
+
+  .dayGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .hero {
+    min-height: 40rem;
+    height: 100svh;
+  }
+
+  .heroImage {
+    object-position: 56% center;
+  }
+
+  .heroOverlay {
+    background:
+      linear-gradient(90deg, rgba(2, 6, 23, 0.72), rgba(2, 6, 23, 0.24)),
+      linear-gradient(0deg, #020617 0%, rgba(2, 6, 23, 0.28) 64%, rgba(2, 6, 23, 0.45) 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homePage {
+    scroll-behavior: auto;
+  }
+
+  .homePage * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
